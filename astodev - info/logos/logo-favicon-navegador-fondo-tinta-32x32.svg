@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">Astodev</title>
+  <rect x="0" y="0" width="100" height="100" rx="18" fill="#0B0712"/>
+  <rect x="10" y="10" width="54" height="54" rx="10" fill="#8B1EFF"/><rect x="36" y="36" width="54" height="54" rx="10" fill="#7DFF3A"/><rect x="36" y="36" width="28" height="28" fill="#0B0712"/>
+</svg>

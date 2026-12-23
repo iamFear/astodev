@@ -12,7 +12,7 @@ Astodev **no es** una marca de otra consultora ni una franquicia. En contenido, 
 
 El público son empresas y profesionales que necesitan una presencia digital clara, vender en línea, conectar herramientas, reducir trabajo manual o construir software propio. Pueden llegar con una solución definida o solo con un problema. El lenguaje debe permitir que una persona no técnica entienda **qué se hará, para qué sirve y cuál es el siguiente paso**.
 
-La meta del sitio es convertir visitas relevantes en conversaciones comerciales: explicar la oferta, mostrar trabajo real, generar confianza y motivar al visitante a completar el formulario de [contacto](https://astodev.com/contacto/) para agendar una llamada. También existen contacto por `ventas@astodev.com` y WhatsApp `+57 301 676 8911`. El sitio promete respuesta en menos de 24 horas; verificar capacidad operativa antes de reiterar esta promesa en nuevos canales.
+La meta del sitio es convertir visitas relevantes en conversaciones comerciales: explicar la oferta, mostrar trabajo real, generar confianza y motivar al visitante a completar el formulario de [contacto](https://astodev.com/contacto/) para agendar una llamada. También existen contacto por `ventas@astodev.com` y WhatsApp `+57 305 255 0729`. El sitio promete respuesta en menos de 24 horas; verificar capacidad operativa antes de reiterar esta promesa en nuevos canales.
 
 ## 3. Oferta de servicios
 
@@ -50,7 +50,7 @@ El alcance descriptivo proviene de confirmaciones del propietario y [`src/pages/
 - **Posicionamiento:** socio tecnológico que combina comprensión del negocio, diseño y desarrollo; plantea soluciones adecuadas al problema, no tecnología por sí misma.
 - **Tono:** directo, profesional, claro, humano y concreto. Escribir en español; evitar promesas absolutas, jerga innecesaria y resultados no comprobados.
 - **Mensaje útil:** situación del cliente → solución → beneficio práctico → prueba o alcance verificable → llamada a conversar.
-- **Sistema visual vigente:** grafito oscuro, texto marfil, acentos verde azulado y latón. Tipografías: Fraunces para titulares, Inter para lectura e IBM Plex Mono para etiquetas y datos. El símbolo digital son dos cuadrados redondeados superpuestos. Ver la [guía de marca en PDF](guia-de-marca-astodev.pdf) y los tokens de [`src/styles/global.css`](../src/styles/global.css).
+- **Sistema visual vigente (diciembre de 2026):** morado `#8B1EFF`, neón `#7DFF3A` (solo acción principal y estado activo, con texto tinta, nunca sobre blanco), tinta `#0B0712`, uva `#2A1245` y niebla `#F6F3FB`. Tipografías: Bricolage Grotesque (600–700) para titulares y Geist (400–500) para texto e interfaz. El símbolo son dos cuadrados redondeados, morado y verde, cuya intersección es un cuadrado tinta: tu negocio y el sistema que construimos; donde se cruzan, trabaja. Ver la [guía de marca en PDF](guia-de-marca-astodev.pdf).
 - **Activos oficiales del sitio:** [`public/astodev-logo.svg`](../public/astodev-logo.svg), [`public/favicon.svg`](../public/favicon.svg), [`public/astodev-social.svg`](../public/astodev-social.svg) y [`public/daniel-burgoa.webp`](../public/daniel-burgoa.webp).
 - **Aplicaciones del logo:** la carpeta [`logos/`](logos/) contiene variantes para web, redes, correo, documentos y video; elegir cada archivo según [`LEEME-USOS-DEL-LOGO.md`](logos/LEEME-USOS-DEL-LOGO.md).
 
