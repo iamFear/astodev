@@ -1,0 +1,80 @@
+/* Columna del ancho de un teléfono que cabe completa en la pantalla. */
+.card {
+  --side: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  max-width: 26rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(var(--side), env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom))
+    max(var(--side), env(safe-area-inset-left));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.brand svg { width: 2rem; height: 2rem; }
+
+.name { font-size: clamp(2.25rem, 11.5vw, 3.25rem); line-height: 1; }
+.role { margin-top: 0.25rem; color: var(--muted); line-height: 1.4; }
+
+/* El QR ocupa el alto que sobra; el mínimo hace que en horizontal se desplace en vez de recortarse. */
+.stage {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-height: 14rem;
+  max-height: calc(min(100vw, 26rem) - 2 * var(--side));
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+
+/* Los dos cuadrados del símbolo asoman por detrás, sin tocar el QR. */
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 30%;
+  aspect-ratio: 1;
+}
+.panel::before { top: -0.625rem; left: -0.625rem; background: var(--violet); }
+.panel::after { right: -0.625rem; bottom: -0.625rem; background: var(--neon); }
+
+.panel svg { width: 100%; height: 100%; }
+.paper { fill: var(--mist); }
+.modules { fill: var(--ink); }
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+.contact p { margin-bottom: 0.25rem; }
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.phone { font-family: var(--font-title); font-size: 1.375rem; font-weight: 650; }
