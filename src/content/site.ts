@@ -15,4 +15,7 @@ export const whatsappUrl: Record<Locale, string> = {
   en: whatsapp('Hi, I would like to talk about a project with Astodev.'),
 };
 
+// El QR de /tarjeta/ codifica esta URL (ver cardQr.ts).
+export const cardWhatsappUrl = whatsapp('Hola, vi la tarjeta de Astodev y quiero hablar de un proyecto.');
+
 export const emailUrl: Record<Locale, string> = { es: salesEmailUrl, en: salesEmailUrlEn };
