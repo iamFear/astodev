@@ -58,6 +58,8 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
   let tween: gsap.core.Tween | undefined;
   let scrolled = 0;
   let trigger: ScrollTrigger | undefined;
+  // Sin escena: cuánto se ha deshecho el símbolo al salir de la portada (0 a 1).
+  let exit = 0;
 
   // Cuánto está encogido cada módulo por la cercanía del cursor.
   const shrink = new Float32Array(count);
@@ -138,6 +140,20 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
     module.h = h;
     module.c = t > 0.5 ? to.c : from.c;
   };
+
+  // Pone un módulo en su sitio, o camino a dispersarse según la salida.
+  const place = (i: number, base: Module) => {
+    if (exit > 0) gather(i, base, scatter[i], clamp((exit - (i / count) * 0.25) / 0.75));
+    else assign(i, base, base, 1);
+  };
+
+  const between = (from: Module, to: Module, t: number): Module => ({
+    x: mix(from.x, to.x, t),
+    y: mix(from.y, to.y, t),
+    w: mix(from.w, to.w, t),
+    h: mix(from.h, to.h, t),
+    c: to.c,
+  });
 
   // Cámara hacia la intersección.
   const camera = (z: number) => {
@@ -242,12 +258,17 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
       duration: 1.4,
       ease: 'none',
       onUpdate: () => {
-        for (let i = 0; i < count; i += 1) assign(i, scatter[i], symbolTargets[i], ease(clamp((clock.t - delays[i]) / 0.9)));
+        for (let i = 0; i < count; i += 1) {
+          const t = ease(clamp((clock.t - delays[i]) / 0.9));
+          // Si ya se está desplazando, la salida se compone sobre la entrada: sin saltos.
+          if (exit > 0) place(i, between(scatter[i], symbolTargets[i], t));
+          else assign(i, scatter[i], symbolTargets[i], t);
+        }
         draw();
       },
       onComplete: () => {
         mode = 'hero';
-        atRest = true;
+        atRest = exit === 0 || exit === 1;
         draw();
       },
     });
@@ -256,9 +277,17 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
 
   const still = () => {
     mode = 'hero';
-    atRest = true;
-    for (let i = 0; i < count; i += 1) assign(i, symbolTargets[i], symbolTargets[i], 1);
+    atRest = exit === 0 || exit === 1;
+    for (let i = 0; i < count; i += 1) place(i, symbolTargets[i]);
     draw();
+  };
+
+  const applyExit = (progress: number) => {
+    if (progress === exit) return;
+    exit = progress;
+    calm();
+    // Durante la entrada basta con anotar el avance: su siguiente cuadro lo dibuja.
+    if (mode !== 'intro') still();
   };
 
   const redraw = () => {
@@ -272,12 +301,13 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
       // Tras un cambio de tamaño la figura queda puesta, sin viaje.
       tween?.progress(1);
     } else {
+      trigger?.refresh();
       still();
     }
   };
 
   // Solo en reposo sobre la portada: ni durante la entrada ni con la cámara en marcha.
-  const reacts = () => mode === 'hero' && atRest && scrolled < 2 && window.scrollY < 2;
+  const reacts = () => mode === 'hero' && atRest && exit === 0 && scrolled < 2 && window.scrollY < 2;
 
   // Se acerca a su objetivo con inercia y se apaga cuando ya no hay cambios.
   const follow = (_time: number, delta: number) => {
@@ -351,6 +381,19 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
     });
     scrolled = trigger.progress * (trigger.end - trigger.start);
     if (scrolled > 0) applyScroll();
+  } else {
+    // Empieza con el centro del símbolo al 40 % de la pantalla y termina cuando su base llega al encabezado.
+    const top = () => canvas.getBoundingClientRect().top + window.scrollY + symbol.offsetTop;
+    const start = () => Math.max(0, top() + symbol.offsetHeight / 2 - window.innerHeight * 0.4);
+    const header = document.querySelector<HTMLElement>('header');
+    const end = () => Math.max(start() + symbol.offsetHeight * 0.5, top() + symbol.offsetHeight - (header?.offsetHeight ?? 64));
+    trigger = ScrollTrigger.create({
+      start,
+      end,
+      onUpdate: (self) => applyExit(self.progress),
+      onRefresh: (self) => applyExit(self.progress),
+    });
+    applyExit(trigger.progress);
   }
 
   const goTo = (step: number) => {
@@ -383,9 +426,11 @@ export function mountStage(story: HTMLElement, { scene, wide }: Options) {
     visible = entry.isIntersecting;
     draw();
   });
-  onScreen.observe(stage);
+  // Apilada, la escena es muy alta: solo importa si la portada está a la vista.
+  onScreen.observe(scene ? stage : canvas);
 
   return () => {
+    trigger?.kill();
     tween?.kill();
     gsap.ticker.remove(follow);
     stage.removeEventListener('pointermove', onPointerMove);

@@ -57,6 +57,74 @@ export default function HomeMotion() {
 
   useGSAP(() => {
     const media = gsap.matchMedia();
+
+    // Apilado: cada captura se abre ligada al desplazamiento.
+    media.add(
+      '(max-width: 899px) and (prefers-reduced-motion: no-preference), (max-height: 619px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        document.querySelectorAll<HTMLElement>('[data-shot]').forEach((shot) => {
+          const image = shot.querySelector('img');
+          // La transición del hover atrasaría el avance.
+          if (image) gsap.set(image, { transition: 'none' });
+          const timeline = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: shot, start: 'clamp(top 95%)', end: 'clamp(top 55%)', scrub: true },
+          });
+          timeline.fromTo(shot, { clipPath: 'inset(14% 14% 14% 14% round 10px)' }, { clipPath: 'inset(0% 0% 0% 0% round 10px)' }, 0);
+          if (image) timeline.fromTo(image, { scale: 1.12 }, { scale: 1 }, 0);
+        });
+      },
+    );
+
+    // Sin cursor: la fila en la línea de lectura se rellena, una a la vez.
+    media.add('(hover: none) and (prefers-reduced-motion: no-preference)', () => {
+      const rows = [...document.querySelectorAll<HTMLElement>('[data-row]')];
+      let current: HTMLElement | undefined;
+      let lastY = window.scrollY;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const down = window.scrollY >= lastY;
+        lastY = window.scrollY;
+        const line = window.innerHeight * 0.45;
+        let next: HTMLElement | undefined;
+        // Entre grupos hay un hueco: se admite la fila más cercana hasta esta distancia.
+        let best = 48;
+        rows.forEach((row) => {
+          const box = row.getBoundingClientRect();
+          const distance = Math.max(box.top - line, line - box.bottom, 0);
+          if (distance < best) {
+            best = distance;
+            next = row;
+          }
+        });
+        if (next === current) return;
+        current?.setAttribute('data-fill', down ? 'below' : 'above');
+        if (next) {
+          // Se coloca sin transición en el lado de entrada y luego se rellena.
+          next.setAttribute('data-instant', '');
+          next.setAttribute('data-fill', down ? 'above' : 'below');
+          void (next.firstElementChild as HTMLElement).offsetWidth;
+          next.removeAttribute('data-instant');
+          void (next.firstElementChild as HTMLElement).offsetWidth;
+          next.setAttribute('data-fill', 'on');
+        }
+        current = next;
+      };
+      const request = () => {
+        frame ||= window.requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      request();
+      return () => {
+        window.cancelAnimationFrame(frame);
+        window.removeEventListener('scroll', request);
+        window.removeEventListener('resize', request);
+        rows.forEach((row) => row.removeAttribute('data-fill'));
+      };
+    });
+
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const stairs = document.querySelector('[data-stairs]');
       if (stairs) {

@@ -125,6 +125,13 @@
 .figure svg { width: 100%; height: 100%; }
 .indicator { display: none; }
 
+/* Apilado: cada figura se arma al entrar en pantalla. */
+.assemble { position: relative; width: 100%; height: 100%; }
+.assemble canvas { position: absolute; left: -15%; top: -15%; width: 130%; max-width: none; height: 130%; pointer-events: none; }
+.assemble:not([data-wait]):not([data-running]) canvas,
+.assemble[data-done] canvas { display: none; }
+.assemble:is([data-wait], [data-running]):not([data-done]) svg { opacity: 0; }
+
 .ui {
   align-self: center;
   width: 100%;
@@ -184,6 +191,20 @@
   .step { grid-template-columns: 1fr 16rem 1fr; }
   .stepText { grid-column: auto; }
 }
+
+/* Apilado: la tarjeta entra por partes y lo actual aparece al final. */
+@media (max-width: 899px), (max-height: 619px) {
+  .ui:is([data-wait], [data-play]) > *:not(.rows),
+  .ui:is([data-wait], [data-play]) .rows > div { animation: card-write 0.6s var(--ease) both; }
+  .ui:is([data-wait], [data-play]) > :nth-child(2) { animation-delay: 100ms; }
+  .ui:is([data-wait], [data-play]) .rows > div:nth-child(1) { animation-delay: 200ms; }
+  .ui:is([data-wait], [data-play]) .rows > div:nth-child(2) { animation-delay: 300ms; }
+  .ui:is([data-wait], [data-play]) .rows > div:nth-child(3) { animation-delay: 400ms; }
+  .ui:is([data-wait], [data-play]) :is(.chip, .chipLive, .current) { animation: card-pop 0.45s var(--ease) 550ms both; }
+  .ui[data-wait] * { animation-play-state: paused !important; }
+}
+@keyframes card-write { from { clip-path: inset(0 100% 0 0); opacity: 0; } 20% { opacity: 1; } to { clip-path: inset(0); } }
+@keyframes card-pop { from { opacity: 0; transform: scale(0.5); } }
 
 /* Escena fija (la activa JavaScript en escritorio con movimiento) */
 .story[data-scene] { height: 520svh; }

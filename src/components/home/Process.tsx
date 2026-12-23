@@ -14,7 +14,7 @@ export default function Process({ locale }: Props) {
         <h2 id="proceso-titulo" className={styles.title}>{d.home.processTitle}</h2>
         <ol className={styles.process}>
           {d.workSteps.map((step, index) => (
-            <li key={step.title}>
+            <li key={step.title} data-reveal>
               <span className={styles.number}>{index + 1}</span>
               <h3>{step.title}</h3>
               <p className={styles.detail}>{step.detail}</p>

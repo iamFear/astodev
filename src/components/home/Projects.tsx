@@ -29,7 +29,7 @@ export default function Projects({ locale }: Props) {
             const text = d.projects[project.id];
             return (
             <article key={project.id} className={styles.project} data-project>
-              <a className={styles.shot} href={project.website} target="_blank" rel="noopener noreferrer" aria-label={`${d.work.visit} ${text.title} (${d.newTab})`}>
+              <a className={styles.shot} data-shot href={project.website} target="_blank" rel="noopener noreferrer" aria-label={`${d.work.visit} ${text.title} (${d.newTab})`}>
                 <ProjectShot project={project} alt={text.alt} sizes="(min-width: 900px) 62vw, 100vw" />
               </a>
               <div className={styles.projectText}>

@@ -8,7 +8,8 @@
   color: var(--mist);
 }
 @media (max-width: 899px) {
-  .frame { padding: 1.25rem; }
+  /* El recorte evita que lo que entra desde fuera ensanche la página. */
+  .frame { padding: 1.25rem; overflow: clip; }
 }
 .title { font-weight: 500; font-size: 1.125rem; }
 .frame figcaption { margin-top: 1.25rem; }
