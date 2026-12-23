@@ -1,0 +1,66 @@
+.payment { margin-top: 1.25rem; font-weight: 500; max-width: 36em; }
+.group + .group { margin-top: clamp(4rem, 8vw, 7rem); }
+.group h2 { font-size: clamp(2rem, 4vw, 3.25rem); margin-bottom: 2rem; }
+
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.table tbody,
+.table tr,
+.table th,
+.table td { display: block; }
+.table tr { padding-block: 1.75rem; border-top: 1px solid var(--line-on-mist); }
+.table th { font-weight: 400; text-align: left; }
+.table th a { display: inline-block; min-height: 2.75rem; padding-block: 0.5rem; font-family: var(--font-title); font-size: 1.625rem; font-weight: 650; line-height: 1.1; letter-spacing: -0.018em; text-decoration: none; }
+.table th a:hover { text-decoration: underline; }
+.table th span { display: block; margin-top: 0.375rem; font-size: 1rem; color: var(--muted-on-mist); max-width: 28em; }
+.table ul { list-style: none; margin-top: 1rem; font-size: 1rem; }
+.table li { position: relative; padding: 0.2rem 0 0.2rem 1.25rem; }
+.table li::before { content: ''; position: absolute; left: 0; top: 0.8rem; width: 0.4rem; height: 0.4rem; border-radius: 1px; background: var(--violet); }
+.price { margin-top: 1rem; font-family: var(--font-title); font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.price span { font-family: var(--font-body); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.price small { display: block; font-family: var(--font-body); font-size: var(--small); font-weight: 400; letter-spacing: 0; }
+.terms { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); max-width: 46em; font-size: 1rem; }
+
+@media (min-width: 900px) {
+  .table thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  .table tbody { display: table-row-group; }
+  .table tr { display: table-row; padding: 0; }
+  .table th,
+  .table td { display: table-cell; vertical-align: top; padding: 1.75rem 2rem 1.75rem 0; }
+  .table tbody th { width: 40%; }
+  .table tbody td { width: 36%; }
+  .table thead th { padding-block: 0 0.75rem; font-size: var(--small); font-weight: 400; color: var(--muted-on-mist); }
+  .table thead th:last-child { text-align: right; padding-right: 0; }
+  .table tbody td.price { width: 24%; margin: 0; padding-right: 0; text-align: right; white-space: nowrap; }
+  .table ul { margin: 0; }
+  .price span { display: none; }
+}
+
+.monthly { display: grid; gap: 2rem; margin-top: 3rem; }
+.monthly > div { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.monthly dt { font-size: 1.125rem; font-weight: 500; }
+.amount { margin-block: 0.5rem 0.75rem; font-family: var(--font-title); font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.amount small { font-family: var(--font-body); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.monthly dd:last-child { max-width: 26em; }
+@media (min-width: 760px) {
+  .monthly { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+
+.faqGrid { display: grid; gap: 2.5rem; }
+.faqGrid h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.faq { border-bottom: 1px solid var(--line-on-mist); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding-block: 0.875rem; font-size: 1.125rem; font-weight: 500; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--violet); transition: transform 0.25s var(--ease); }
+.faq[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { text-decoration: underline; }
+/* Altura animada donde el navegador lo soporta; en los demás abre al instante. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content { height: 0; overflow: clip; transition: height 0.35s var(--ease), content-visibility 0.35s allow-discrete; }
+  .faq[open]::details-content { height: auto; }
+}
+.faq p { padding-bottom: 1.5rem; color: var(--muted-on-mist); max-width: 40em; }
+@media (min-width: 900px) {
+  .faqGrid { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+}

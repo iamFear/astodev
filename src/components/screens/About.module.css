@@ -1,0 +1,19 @@
+.story { display: grid; gap: 2rem; }
+.text p { font-size: var(--lead); max-width: 34em; }
+.text p + p { margin-top: 1.5rem; }
+.purpose { display: grid; gap: 2.5rem; margin-top: var(--space); }
+.purpose > div { padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+.purpose dt { font-family: var(--font-title); font-size: var(--h3); font-weight: 650; }
+.purpose dd { margin-top: 0.75rem; max-width: 30em; color: var(--muted-on-mist); }
+.founder { display: grid; gap: 2.5rem; align-items: center; }
+.founder img { width: 100%; max-width: 24rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.role { margin-block: 0.75rem 1.5rem; font-weight: 500; }
+.principles { list-style: none; margin-top: 3rem; }
+.principles li { display: grid; gap: 0.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.principles p { color: var(--muted); max-width: 32em; }
+@media (min-width: 900px) {
+  .story { grid-template-columns: 1fr 1.4fr; }
+  .purpose { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .founder { grid-template-columns: 0.7fr 1.3fr; gap: 5rem; }
+  .principles li { grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: baseline; }
+}

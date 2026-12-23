@@ -1,0 +1,46 @@
+.offer { position: relative; isolation: isolate; }
+.fill { position: absolute; inset: 0; z-index: -1; background: var(--violet); }
+
+.content {
+  display: grid;
+  gap: 3rem;
+  padding-block: var(--space);
+  background: transparent;
+}
+.lead h2 { font-size: clamp(2.75rem, 6.4vw, 6rem); letter-spacing: -0.04em; max-width: 7em; }
+.lead :global(.lead) { margin-top: 1.5rem; max-width: 28em; }
+.price {
+  margin-block: 2rem 1.75rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.price span { display: block; font-family: var(--font-body); font-size: 1.125rem; font-weight: 400; letter-spacing: 0; line-height: 1.6; }
+
+.includes { list-style: none; border-top: 1px solid var(--rule); }
+.includes li {
+  position: relative;
+  padding: 0.875rem 0 0.875rem 2rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.includes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--neon);
+}
+.guarantee { margin-top: 2rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--ink); color: var(--mist); font-size: 1rem; }
+.terms { margin-top: 1.25rem; font-size: var(--small); line-height: 1.55; }
+
+@media (min-width: 900px) {
+  .content { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 8rem); align-items: center; }
+}

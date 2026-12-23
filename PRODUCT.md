@@ -20,7 +20,8 @@ Astodev combina comprensión del negocio, diseño y desarrollo para entregar sit
 
 ## Capabilities and Constraints
 
-- Sitio de marketing en español construido con Astro y desplegado en Netlify.
+- Sitio de marketing en español e inglés (en `/en/`) construido con Next.js como exportación estática y desplegado en Netlify. El blog es solo en español.
+- Precios «desde» en pesos colombianos en español y «From» en dólares enteros en inglés; la única fuente es `src/content/offers.ts`.
 - Los formularios usan Netlify Forms y rutas de confirmación propias.
 - Los proyectos públicos deben describirse a partir de información confirmada por el propietario o visible en sus repositorios y deployments.
 - No se deben inventar métricas, testimonios, resultados comerciales ni funcionalidades.
@@ -29,13 +30,13 @@ Astodev combina comprensión del negocio, diseño y desarrollo para entregar sit
 
 - Nombre: Astodev.
 - Voz directa, profesional y comprensible para personas no técnicas.
-- Mantener la identidad visual existente al extender el sitio.
+- Identidad visual: dos cuadrados que se cruzan (violeta y verde neón) sobre tinta; Bricolage Grotesque y Geist.
 - Enfatizar resultados y utilidad para el negocio antes que jerga tecnológica.
 
 ## Evidence on Hand
 
 - Repositorios públicos de `iamFear` para Regenerate Colombia, WellView Care y Eficiencia Energética Aplicada.
-- Deployments públicos enlazados desde esos repositorios.
+- Sitios públicos de cada proyecto, enlazados desde `src/content/projects.ts`.
 - Automatización confirmada para Hotel Campestre Real: guarda registros del formulario en una base de datos y notifica al administrador por WhatsApp.
 - No hay métricas cuantitativas ni testimonios aportados para estos casos.
 

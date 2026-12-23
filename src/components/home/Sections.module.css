@@ -1,0 +1,96 @@
+.title { max-width: 11em; }
+
+/* Soluciones */
+.solutions { border-top: 1px solid var(--line); }
+.group { margin-top: clamp(3rem, 6vw, 5rem); }
+.group h3 { font-family: var(--font-body); font-size: 1.125rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.rows { list-style: none; margin-top: 1rem; border-top: 1px solid var(--line); }
+.rows a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.5rem;
+  margin-inline: calc(var(--pad) * -1);
+  padding: 1.5rem var(--pad);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--violet);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.3s var(--ease);
+}
+.rows a:hover .fill,
+.rows a:focus-visible .fill { clip-path: inset(0); }
+.rows a:focus-visible { outline-color: var(--neon); outline-offset: -5px; }
+.rows a:active .fill { background: #7a12e8; }
+.rowName { font-family: var(--font-title); font-size: clamp(1.625rem, 3vw, 2.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.025em; }
+.rowLine { color: var(--muted); font-size: 1rem; line-height: 1.5; transition: color 0.2s var(--ease); }
+.rowPrice { font-weight: 500; }
+.rowPrice small { display: block; font-size: var(--tiny); font-weight: 400; }
+.rows a:hover .rowLine,
+.rows a:focus-visible .rowLine { color: #fff; }
+
+@media (min-width: 900px) {
+  .rows a {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 15rem;
+    align-items: center;
+    gap: 2rem;
+    margin-inline: -1.25rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: 2px;
+  }
+  .rowPrice { text-align: right; }
+}
+
+/* Proyectos */
+.projects { position: relative; --step: clamp(0.75rem, 1.6vw, 1.5rem); margin-top: calc(var(--step) * 5); }
+.stairs {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px) 0;
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  align-items: end;
+  height: calc(var(--step) * 5);
+  overflow: hidden;
+  background: var(--ink);
+}
+.stairs i { display: block; background: var(--mist); margin-right: -1px; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.project { display: grid; gap: 1.25rem; }
+.project + .project { margin-top: clamp(4rem, 9vw, 8rem); }
+.shot { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line-on-mist); background: #e9e4f1; aspect-ratio: 16 / 10; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease), opacity 0.4s var(--ease); }
+.shot:hover img { transform: scale(1.02); }
+.shot:active img { transform: scale(1.005); }
+.projectText h3 { margin-top: 0.25rem; font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.projectText h3 + p { margin-top: 0.875rem; max-width: 24em; color: var(--muted-on-mist); }
+.projectText :global(.text-link) { margin-top: 0.5rem; }
+.sector { font-size: var(--small); color: var(--muted-on-mist); }
+
+@media (min-width: 900px) {
+  .project { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: end; }
+  .project:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .project:nth-child(even) .shot { grid-column: 2; grid-row: 1; }
+  .project:nth-child(even) .projectText { grid-column: 1; grid-row: 1; }
+  [data-dim] .project:not([data-current]) .shot:not(:hover):not(:focus-visible) img { opacity: 0.55; }
+}
+
+/* Proceso */
+.process { list-style: none; display: grid; gap: 2.5rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.process li { position: relative; padding-top: 2rem; border-top: 2px solid var(--line-on-mist); }
+.process li::before { content: ''; position: absolute; top: -0.5rem; left: 0; width: 0.875rem; height: 0.875rem; border-radius: 3px; background: var(--violet); }
+.number { display: block; font-family: var(--font-title); font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 700; line-height: 0.9; color: var(--violet); }
+.process h3 { margin-top: 1rem; font-size: 1.625rem; }
+.detail { margin-block: 0.5rem 0.75rem; font-weight: 500; font-size: 1rem; }
+.process li p:last-child { color: var(--muted-on-mist); font-size: 1rem; }
+
+@media (min-width: 700px) {
+  .process { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1080px) {
+  .process { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}

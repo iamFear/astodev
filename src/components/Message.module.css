@@ -1,0 +1,5 @@
+.message { display: flex; align-items: center; min-height: 90svh; padding-block: calc(var(--header-h) + 4rem) 5rem; }
+.figure { width: 8rem; height: 8rem; margin-bottom: 2.5rem; }
+.message h1 { max-width: 11em; }
+.message :global(.lead) { margin-top: 1.5rem; }
+.message :global(.actions) { margin-top: 2rem; }

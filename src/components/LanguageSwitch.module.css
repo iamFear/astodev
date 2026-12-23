@@ -1,0 +1,19 @@
+.switch { display: flex; align-items: center; }
+.switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.switch a:hover { color: var(--mist); }
+.switch a:active { background: var(--grape); }
+.switch a[aria-current] { color: var(--mist); text-decoration: underline; text-decoration-color: var(--neon); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+.switch a + a { position: relative; }
+.switch a + a::before { content: ''; position: absolute; left: 0; width: 1px; height: 1rem; background: var(--line); }

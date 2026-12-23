@@ -1,0 +1,28 @@
+.index { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 2rem; }
+.index a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; }
+.project + .project { border-top: 1px solid var(--line-on-mist); }
+.shot { position: relative; }
+/* La captura se descubre por bloques; sin marca de entrada no hay cortina. */
+.curtain { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); pointer-events: none; }
+.curtain i { background: var(--violet); transform: scaleY(0); transform-origin: top; }
+.shot:is([data-wait], [data-play]) .curtain i { animation: uncover 0.6s var(--ease) both; }
+.shot[data-wait] .curtain i { animation-play-state: paused; }
+.curtain i:nth-child(2) { animation-delay: 60ms !important; }
+.curtain i:nth-child(3) { animation-delay: 120ms !important; }
+.curtain i:nth-child(4) { animation-delay: 180ms !important; }
+.curtain i:nth-child(5) { animation-delay: 240ms !important; }
+@keyframes uncover { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+.shot { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line-on-mist); aspect-ratio: 16 / 10; background: #e9e4f1; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.grid { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+.sector { font-size: var(--small); color: var(--muted-on-mist); }
+.grid h2 { margin-top: 0.25rem; font-size: clamp(2.25rem, 4.6vw, 4rem); }
+.summary { margin-top: 1.25rem; font-size: var(--lead); max-width: 30em; }
+.actions { margin-top: 1.75rem; align-items: center; gap: 0.75rem 1.5rem; }
+.story { font-size: 1rem; }
+.story dt { padding-top: 1.25rem; border-top: 1px solid var(--line-on-mist); font-family: var(--font-title); font-size: 1.25rem; font-weight: 650; }
+.story dd { margin-block: 0.5rem 1.25rem; color: var(--muted-on-mist); max-width: 38em; }
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); }
+}

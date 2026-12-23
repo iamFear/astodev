@@ -1,0 +1,3 @@
+.closing h2 { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.04em; max-width: 9em; }
+.closing :global(.lead) { margin-top: 1.75rem; }
+.closing :global(.actions) { margin-top: 2.25rem; }

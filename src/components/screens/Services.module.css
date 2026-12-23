@@ -1,0 +1,26 @@
+.index { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 2rem; }
+.index a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; }
+
+.grid { display: grid; gap: 3rem; }
+.name { margin-bottom: 0.75rem; font-weight: 500; }
+.grid h2 { max-width: 11em; font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+.grid :global(.lead) { margin-top: 1.5rem; }
+.offers { list-style: none; margin-top: 2.5rem; }
+.offers li { padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+.offerHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 0.5rem; }
+.offerHead h3 { font-size: 1.625rem; }
+.offerHead strong { font-weight: 600; }
+.includes { margin-top: 0.75rem; font-size: 1rem; }
+.extras { margin-top: 1.5rem; padding-left: 1.25rem; }
+.note { margin-top: 1.25rem; font-weight: 500; max-width: 34em; }
+.cta { margin-top: 2rem; }
+.sample { display: flex; justify-content: center; }
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(3rem, 5vw, 5rem); }
+  .sample { align-items: flex-start; justify-content: flex-end; }
+}
+/* El ejemplo acompaña la lectura de su sección, si cabe en la pantalla. */
+@media (min-width: 900px) and (min-height: 660px) {
+  .sample > figure { position: sticky; top: calc(var(--header-h) + 2rem); }
+}

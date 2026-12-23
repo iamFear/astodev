@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-14 -14 128 128" role="img" aria-labelledby="title">
   <title id="title">Astodev</title>
-  <rect width="512" height="512" rx="96" fill="#0b0e13"/>
-  <rect x="132" y="132" width="144" height="144" rx="28" fill="#3fbfa0"/>
-  <rect x="236" y="236" width="144" height="144" rx="28" fill="#c9a15a"/>
+  <rect x="-14" y="-14" width="128" height="128" rx="24" fill="#0B0712"/>
+  <rect x="10" y="10" width="54" height="54" rx="10" fill="#8B1EFF"/><rect x="36" y="36" width="54" height="54" rx="10" fill="#7DFF3A"/><rect x="36" y="36" width="28" height="28" fill="#0B0712"/>
 </svg>

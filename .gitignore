@@ -2,6 +2,9 @@
 /node_modules/
 /dist/
 /.astro/
+/.next/
+/out/
+next-env.d.ts
 
 # Local deployment state and audit reports
 /.netlify/
