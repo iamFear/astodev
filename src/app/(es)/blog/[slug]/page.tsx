@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPost({ params }: Props) {
   const post = await findPost(params);
   if (!post) notFound();
-  const html = await renderMarkdown(post.body);
+  const body = await renderMarkdown(post.body);
   return (
     <>
       <article>
@@ -49,7 +49,7 @@ export default async function BlogPost({ params }: Props) {
         <div className="ch-mist section">
           <div className={`wrap ${styles.narrow}`}>
             {post.image ? <img className={styles.cover} src={post.image} alt="" width={1200} height={630} /> : null}
-            <div className={styles.body} dangerouslySetInnerHTML={{ __html: html }} />
+            <div className={styles.body}>{body}</div>
             <a className="btn btn-ghost" href="/blog/">Volver al blog</a>
           </div>
         </div>

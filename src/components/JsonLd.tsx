@@ -57,5 +57,6 @@ interface Props {
 }
 
 export default function JsonLd({ locale }: Props) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph(locale)).replace(/</g, '\\u003c') }} />;
+  // React no escapa como HTML el texto de <script>; «<» se codifica para que nada cierre la etiqueta.
+  return <script type="application/ld+json">{JSON.stringify(graph(locale)).replace(/</g, '\\u003c')}</script>;
 }

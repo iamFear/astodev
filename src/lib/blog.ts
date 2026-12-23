@@ -1,10 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
+import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
+import type { ReactNode } from 'react';
+import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeSlug from 'rehype-slug';
-import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
@@ -57,8 +59,8 @@ export function getPosts(): Post[] {
     .sort((a, b) => b.date.valueOf() - a.date.valueOf());
 }
 
-export async function renderMarkdown(markdown: string): Promise<string> {
-  const result = await unified()
+export async function renderMarkdown(markdown: string): Promise<ReactNode> {
+  const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
@@ -67,10 +69,10 @@ export async function renderMarkdown(markdown: string): Promise<string> {
       ...defaultSchema,
       tagNames: (defaultSchema.tagNames ?? []).filter((tag) => !blockedTags.includes(tag)),
     })
-    .use(rehypeSlug)
-    .use(rehypeStringify)
-    .process(markdown);
-  return String(result);
+    .use(rehypeSlug);
+  const tree = await processor.run(processor.parse(markdown));
+  // Las celdas alineadas conservan el atributo align, como en el HTML del Markdown.
+  return toJsxRuntime(tree, { Fragment, jsx, jsxs, tableCellAlignToStyle: false });
 }
 
 export const formatDate = (date: Date) =>

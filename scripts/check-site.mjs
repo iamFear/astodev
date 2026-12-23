@@ -59,7 +59,7 @@ const stripNonContent = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/
 const visibleText = (html) =>
   decodeEntities(
     stripNonContent(html)
-      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<[!]--[\s\S]*?-->/g, '')
       .replace(/<head\b[\s\S]*?<\/head>/i, '')
       .replace(/<[^>]+>/g, ' '),
   ).replace(/\s+/g, ' ');
@@ -68,7 +68,10 @@ const attrs = (tag) =>
   Object.fromEntries(
     [...tag.matchAll(/([a-zA-Z_:][-\w:.]*)(?:\s*=\s*"([^"]*)")?/g)].slice(1).map((m) => [m[1].toLowerCase(), decodeEntities(m[2] ?? '')]),
   );
-const tags = (html, name) => [...stripNonContent(html).matchAll(new RegExp(`<${name}\\b(?:"[^"]*"|[^>"])*>`, 'gi'))].map((m) => attrs(m[0]));
+// Se buscan todas las etiquetas y se compara el nombre, sin armar expresiones con variables.
+const tags = (html, name) =>
+  [...stripNonContent(html).matchAll(/<(\w+)\b(?:"[^"]*"|[^>"])*>/g)].filter((m) => m[1].toLowerCase() === name).map((m) => attrs(m[0]));
+const idsOf = (html) => new Set([...stripNonContent(html).matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]));
 
 // 1. Rutas y anclas
 const pages = new Map();
@@ -80,13 +83,13 @@ for (const [route, anchors] of Object.entries(routes)) {
   }
   const html = readFileSync(file, 'utf8');
   pages.set(route, html);
+  const ids = idsOf(html);
   for (const anchor of anchors) {
-    if (!new RegExp(`\\sid="${anchor}"`).test(stripNonContent(html))) fail(`Falta el ancla ${route}#${anchor}`);
+    if (!ids.has(anchor)) fail(`Falta el ancla ${route}#${anchor}`);
   }
 }
 
 // 2. Enlaces y recursos internos
-const idsOf = (html) => new Set([...stripNonContent(html).matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]));
 for (const [route, html] of pages) {
   if (route === '/admin/') continue;
   const references = [
@@ -175,7 +178,9 @@ for (const href of ['/', '/en/']) {
 const checkForm = (route, name, action, locale, fields) => {
   const html = pages.get(route);
   if (!html) return [];
-  const body = stripNonContent(html).match(new RegExp(`<form\\b[^>]*\\sname="${name}"[\\s\\S]*?</form>`, 'i'))?.[0];
+  const body = [...stripNonContent(html).matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)]
+    .map((m) => m[0])
+    .find((form) => [...form.slice(0, form.indexOf('>')).matchAll(/\sname="([^"]*)"/gi)].some((m) => m[1].toLowerCase() === name));
   if (!body) {
     fail(`${route}: falta el formulario ${name}`);
     return [];
@@ -222,7 +227,8 @@ if (!needOptions('/contacto/').length || needOptions('/contacto/').join('|') !==
 
 // 6. Cifras retiradas, precios e idioma del texto
 const offersSource = readFileSync(join(root, 'src/content/offers.ts'), 'utf8');
-const figures = (key) => [...offersSource.matchAll(new RegExp(`\\b${key}:\\s*([\\d_]+)`, 'g'))].map((m) => Number(m[1].replace(/_/g, '')));
+const figures = (key) =>
+  [...offersSource.matchAll(/\b(price|usd):\s*([\d_]+)/g)].filter((m) => m[1] === key).map((m) => Number(m[2].replace(/_/g, '')));
 const prices = { es: new Set(figures('price')), en: new Set(figures('usd')) };
 if (prices.es.size === 0 || figures('usd').length !== figures('price').length) fail('offers.ts: cada precio necesita price y usd');
 // Valores de la calculadora de partners (no son precios de la oferta).
@@ -275,8 +281,8 @@ for (const [locale, page, prefix, symbol] of [['es', '/precios/', 'Desde', '$'],
 }
 for (const route of ['/', '/servicios/', '/precios/', '/en/', '/en/services/', '/en/pricing/']) {
   const prefix = isEnglish(route) ? 'From ' : 'Desde ';
-  const symbol = isEnglish(route) ? 'US\\$' : '\\$';
-  const bare = visibleText(pages.get(route) ?? '').match(new RegExp(`(?<!${prefix})${symbol}\\d[\\d.,]*`, 'g'));
+  const amounts = isEnglish(route) ? /(?<!From )US\$\d[\d.,]*/g : /(?<!Desde )\$\d[\d.,]*/g;
+  const bare = visibleText(pages.get(route) ?? '').match(amounts);
   if (bare) fail(`${route}: precio sin «${prefix.trim()}»: ${bare.join(', ')}`);
 }
 
