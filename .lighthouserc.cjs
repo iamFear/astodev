@@ -1,8 +1,8 @@
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: './dist',
-      url: ['http://localhost/'],
+      staticDistDir: './out',
+      url: ['http://localhost/', 'http://localhost/en/'],
       numberOfRuns: 3,
       settings: {
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],

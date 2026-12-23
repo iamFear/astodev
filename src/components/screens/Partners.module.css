@@ -1,0 +1,26 @@
+.head { display: grid; gap: 3rem; align-items: end; }
+.head :global(.actions) { margin-top: 2rem; }
+.example { padding: 2rem; border-radius: var(--radius); }
+.example dt { font-size: 1rem; }
+.example dd { margin-bottom: 1.5rem; font-family: var(--font-title); font-size: 2rem; font-weight: 650; }
+.example dd.big { margin: 0; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.title { max-width: 11em; font-size: clamp(2.25rem, 4.4vw, 3.75rem); margin-bottom: 1.25rem; }
+.steps { list-style: none; margin-top: 3rem; }
+.steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.5rem 1rem; padding-block: 1.75rem; border-top: 1px solid var(--line-on-mist); }
+.steps span { grid-row: span 2; font-family: var(--font-title); font-size: 3rem; font-weight: 700; line-height: 1; color: var(--violet); }
+.steps p { color: var(--muted-on-mist); max-width: 36em; }
+.split { display: grid; gap: 3rem; }
+.tiers { list-style: none; margin-top: 3rem; }
+.tiers li { display: grid; gap: 0.75rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.tiers p + p { margin-top: 0.5rem; }
+.unlock { color: var(--neon); font-size: var(--small); }
+.rules div { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.rules dt { font-weight: 500; }
+.rules dd { color: var(--muted); }
+@media (min-width: 900px) {
+  .head { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4rem; }
+  .split { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .steps li { grid-template-columns: 6rem 1fr 1.4fr; align-items: baseline; }
+  .steps span { grid-row: auto; }
+  .tiers li { grid-template-columns: 1fr 1.6fr; gap: 3rem; }
+}

@@ -1,0 +1,17 @@
+.head { overflow: clip; }
+.grid { display: grid; gap: 3rem; align-items: end; }
+.text { position: relative; z-index: 1; }
+.figure { display: none; }
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 4rem; }
+  .figure { display: block; position: relative; width: 100%; max-width: 20rem; aspect-ratio: 1; justify-self: end; }
+}
+.figure svg { display: block; width: 100%; height: 100%; }
+/* El lienzo sobresale de la figura: los módulos llegan desde alrededor. */
+.figure canvas { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; pointer-events: none; }
+
+/* Mientras se arma no se ve la figura completa; si algo falla, aparece sola. */
+:global(html.motion) .figure:not([data-done]) svg { opacity: 0; animation: reveal 0s 3s forwards; }
+:global(html.motion) .figure[data-running] svg { animation: none; }
+.figure[data-done] canvas { display: none; }
+@keyframes reveal { to { opacity: 1; } }

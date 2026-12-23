@@ -1,0 +1,31 @@
+.list { list-style: none; }
+.list a { display: grid; gap: 0.75rem; padding-block: 2.5rem; border-top: 1px solid var(--line-on-mist); text-decoration: none; }
+.list time { font-size: var(--small); color: var(--muted-on-mist); }
+.list h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.02; }
+.list p { color: var(--muted-on-mist); max-width: 34em; }
+.list a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.list a:active h2 { color: var(--violet); }
+@media (min-width: 900px) {
+  .list a { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; }
+  .list time { grid-row: span 2; }
+}
+
+.narrow { max-width: calc(50rem + 2 * var(--pad)); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-bottom: 1.5rem; font-size: var(--small); color: var(--muted); }
+.meta a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--mist); }
+.postTitle { --h1: clamp(2.5rem, 5.4vw, 4.5rem); }
+.cover { width: 100%; height: auto; margin-bottom: 3rem; border-radius: var(--radius); }
+.body { margin-bottom: 3.5rem; overflow-wrap: break-word; }
+.body > * + * { margin-top: 1.25rem; }
+.body h2 { margin-top: 3rem; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.1; }
+.body h3 { margin-top: 2rem; font-size: 1.375rem; }
+.body ul,
+.body ol { padding-left: 1.5rem; }
+.body li + li { margin-top: 0.5rem; }
+.body li::marker { color: var(--violet); }
+.body pre { padding: 1.25rem; border-radius: var(--radius); background: var(--ink); color: var(--mist); font-size: var(--small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.body blockquote { padding: 1rem 1.25rem; border-radius: var(--radius); background: #e9e1f8; }
+.body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+.body th,
+.body td { padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--line-on-mist); text-align: left; }
+.body img { height: auto; border-radius: var(--radius); }

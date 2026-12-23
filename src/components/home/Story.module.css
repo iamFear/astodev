@@ -1,0 +1,245 @@
+.story { position: relative; }
+.stage { position: relative; }
+
+/* Portada */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--header-h) + 2.5rem);
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.copyWrap { position: relative; z-index: 2; pointer-events: none; }
+.copy { pointer-events: auto; }
+.copy h1 { --h1: clamp(3rem, 12.5vw, 4.75rem); max-width: 7.4em; }
+/* El titular en inglés es más largo: baja un poco para quedar en tres líneas. */
+:global(html[lang='en']) .copy h1 { --h1: clamp(2.25rem, 10.8vw, 4.75rem); max-width: 8.4em; }
+.copy :global(.lead) { margin-top: 1.5rem; max-width: 30em; }
+.copy :global(.actions) { margin-top: 2rem; }
+
+.symbol {
+  --s: min(118vw, 32rem);
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  margin-left: calc(100% - var(--s) * 0.93);
+  margin-top: -0.5rem;
+  margin-bottom: -2rem;
+}
+.symbolSvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.window {
+  position: absolute;
+  inset: 36%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  background: var(--ink);
+  line-height: 1.25;
+  overflow: hidden;
+  container-type: size;
+}
+.window ul { list-style: none; flex: 1; display: grid; grid-auto-rows: 1fr; gap: 0.25rem; min-height: 0; }
+.window li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 0.5rem;
+  padding-inline: 0.25rem;
+  border-radius: 6px;
+  font-size: var(--tiny);
+  font-weight: 500;
+}
+.window li::before {
+  content: '';
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1px;
+  background: var(--neon);
+}
+.window small { display: none; grid-column: 2; font-size: var(--tiny); font-weight: 400; opacity: 0.85; }
+.window p { color: var(--muted); font-size: var(--tiny); }
+
+/* Con sitio suficiente, cada etapa muestra su dato y crece el texto. */
+@container (min-width: 150px) {
+  .window li { font-size: clamp(0.9375rem, 7.4cqw, 1.25rem); column-gap: 0.625rem; }
+  .window li::before { width: 0.625rem; height: 0.625rem; }
+  .window small { display: block; font-size: clamp(0.8125rem, 5.8cqw, 1rem); }
+}
+
+/* Las etapas se encienden en orden: la actual queda resaltada y las hechas, en verde. */
+/* En propiedades sueltas: el minificador convierte un atajo sin nombre en «animation: none». */
+:global(html.motion) .window li,
+:global(html.motion) .window li::before {
+  animation-duration: 6s;
+  animation-timing-function: step-end;
+  animation-iteration-count: 4;
+  animation-fill-mode: both;
+}
+/* La cuenta empieza cuando el lienzo ya está listo. */
+:global(html.motion) .story:not([data-ready]) .window li,
+:global(html.motion) .story:not([data-ready]) .window li::before { animation-play-state: paused; }
+:global(html.motion) .window li:nth-child(1) { animation-name: stage-one; }
+:global(html.motion) .window li:nth-child(2) { animation-name: stage-two; }
+:global(html.motion) .window li:nth-child(3) { animation-name: stage-three; }
+:global(html.motion) .window li:nth-child(2)::before { animation-name: mark-two; }
+:global(html.motion) .window li:nth-child(3)::before { animation-name: mark-three; }
+@keyframes stage-one { 0% { background: var(--violet); color: var(--mist); } 28% { background: transparent; } }
+@keyframes stage-two { 0% { background: transparent; color: var(--muted); } 28% { background: var(--violet); color: var(--mist); } 56% { background: transparent; color: var(--mist); } }
+@keyframes stage-three { 0% { background: transparent; color: var(--muted); } 56% { background: var(--violet); color: var(--mist); } 90% { background: transparent; color: var(--mist); } }
+@keyframes mark-two { 0% { background: var(--line); } 28% { background: var(--neon); } }
+@keyframes mark-three { 0% { background: var(--line); } 56% { background: var(--neon); } }
+
+/* Mientras carga el canvas no se ve el símbolo entero; si algo falla, aparece solo. */
+:global(html.motion) .symbolSvg,
+:global(html.motion) .window { opacity: 0; animation: reveal 0s 3.5s forwards; }
+:global(html.motion) [data-ready] .window { opacity: 1; animation: none; }
+:global(html.motion) [data-ready] .symbolSvg { opacity: 0; animation: none; }
+@keyframes reveal { to { opacity: 1; } }
+
+/* Sistema en marcha: apilado por defecto */
+.system { position: relative; }
+.systemInner { padding-block: var(--space); }
+.systemHead h2 { max-width: 10em; }
+.systemHead :global(.sample-label) { margin-top: 0.75rem; }
+.steps { list-style: none; margin-top: 3rem; }
+.step {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.count { font-size: var(--small); color: var(--muted); }
+.stepText h3 { margin-top: 0.25rem; }
+.stepText h3 + p { margin-top: 0.75rem; color: var(--muted); max-width: 26em; }
+.figure { width: min(100%, 15rem); aspect-ratio: 1; justify-self: center; }
+.figure svg { width: 100%; height: 100%; }
+.indicator { display: none; }
+
+.ui {
+  align-self: center;
+  width: 100%;
+  max-width: 28rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  font-size: 1rem;
+}
+.uiTitle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 500; }
+.chip,
+.chipLive {
+  padding: 0.125rem 0.625rem;
+  border-radius: 4px;
+  background: var(--grape);
+  font-size: var(--tiny);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.chipLive { background: var(--neon); color: var(--ink); font-weight: 500; }
+.quote { margin-top: 1rem; padding: 0.875rem 1rem; border-radius: var(--radius); background: var(--grape); }
+.rows { margin-top: 0.75rem; }
+.rows div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.625rem; border-bottom: 1px solid var(--line); font-size: var(--small); }
+.rows div:last-child { border-bottom: 0; }
+.rows dt { color: var(--muted); }
+.rows dd { text-align: right; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1rem; }
+.board p { min-height: 2.5rem; font-size: var(--tiny); line-height: 1.3; color: var(--muted); }
+.board span { display: block; margin-top: 0.375rem; padding: 0.5rem; border-radius: 6px; background: var(--grape); font-size: var(--tiny); }
+.slots { list-style: none; margin-top: 1rem; display: grid; gap: 0.375rem; }
+.slots li { display: flex; justify-content: space-between; padding: 0.625rem 0.875rem; border-radius: 6px; background: var(--grape); font-size: var(--small); }
+.board .current,
+.slots .current { background: var(--neon); color: var(--ink); font-weight: 500; }
+.totals { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1rem; }
+.totals p { font-size: var(--tiny); color: var(--muted); }
+.totals strong { display: block; font-family: var(--font-title); font-size: 2.5rem; line-height: 1; color: var(--mist); }
+
+@media (min-width: 700px) {
+  .step { grid-template-columns: 1fr 1fr; align-items: center; }
+  .stepText { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  .hero { display: flex; align-items: center; min-height: max(100svh, 40rem); padding-top: var(--header-h); }
+  .copy { width: min(100%, 52%); }
+  .copy h1 { --h1: clamp(3.5rem, min(6.7vw, 12svh), 8.5rem); letter-spacing: -0.04em; }
+  :global(html[lang='en']) .copy h1 { --h1: clamp(3.25rem, min(5.9vw, 11svh), 7.5rem); }
+  .symbol {
+    --s: min(64vw, 108svh);
+    position: absolute;
+    left: calc(78% - var(--s) / 2);
+    top: calc(50% + var(--header-h) / 2 - var(--s) / 2);
+    margin: 0;
+  }
+  .window { gap: 0.5rem; padding: clamp(0.5rem, 0.9vw, 0.875rem); }
+  .step { grid-template-columns: 1fr 16rem 1fr; }
+  .stepText { grid-column: auto; }
+}
+
+/* Escena fija (la activa JavaScript en escritorio con movimiento) */
+.story[data-scene] { height: 520svh; }
+.story[data-scene] .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.story[data-scene] .hero { position: absolute; inset: 0; min-height: 0; }
+.story[data-scene] .system { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; }
+.story[data-scene] .systemInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-block: calc(var(--header-h) + clamp(1rem, 4svh, 3rem)) clamp(1rem, 3svh, 2rem);
+}
+.story[data-scene] .systemHead { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
+.story[data-scene] .systemHead h2 { max-width: none; font-size: clamp(2rem, min(3.4vw, 6svh), 3.5rem); }
+.story[data-scene] .systemHead :global(.sample-label) { margin: 0; }
+.story[data-scene] .steps { position: relative; flex: 1; margin: 0; }
+.story[data-scene] .step {
+  position: absolute;
+  inset: 0;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.story[data-scene] .step[data-active] { opacity: 1; transition: opacity 0.5s var(--ease) 0.1s; }
+.story[data-scene] .step > * { transform: translateY(1.25rem); transition: transform 0.8s var(--ease); }
+.story[data-scene] .step[data-active] > * { transform: none; }
+.story[data-scene] .step[data-active] > .ui { transition-delay: 0.08s; }
+.story[data-scene] .step > .figure { transform: none; }
+.story[data-scene] .figure { width: min(100%, 52svh, 28rem); }
+.story[data-scene] .figure svg { visibility: hidden; }
+.story[data-scene] .stepText h3 { font-size: clamp(2rem, min(3.4vw, 6.5svh), 3.5rem); line-height: 1; }
+.story[data-scene] .stepText h3 + p { margin-top: 1.25rem; }
+.story[data-scene] .indicator { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+.indicator button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding-block: 0.25rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: var(--small);
+  line-height: 1.3;
+  color: var(--muted);
+  cursor: pointer;
+}
+.indicator i { display: block; width: 100%; height: 3px; background: var(--line); transition: background-color 0.3s var(--ease); }
+.indicator button:hover { color: var(--mist); }
+.indicator button:hover i { background: var(--muted); }
+.indicator button:active { transform: translateY(1px); }
+.indicator button[aria-current='step'] { color: var(--mist); }
+.indicator button[aria-current='step'] i { background: var(--neon); }
