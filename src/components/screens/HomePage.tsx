@@ -7,6 +7,7 @@ import Solutions from '../home/Solutions';
 import Story from '../home/Story';
 import JsonLd from '../JsonLd';
 import MainOffer from '../MainOffer';
+import Reveal from '../Reveal';
 
 interface Props {
   locale: Locale;
@@ -23,6 +24,7 @@ export default function HomePage({ locale }: Props) {
       <Process locale={locale} />
       <Closing locale={locale} />
       <HomeMotion />
+      <Reveal />
     </>
   );
 }

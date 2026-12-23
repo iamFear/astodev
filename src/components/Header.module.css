@@ -102,6 +102,21 @@
 .menuLinks > a[aria-current='page'] { color: var(--neon); }
 .menuLinks > :global(.btn) { margin-top: 1.5rem; }
 
+/* Apilado: el panel baja y los enlaces entran uno tras otro. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference), (max-height: 619px) and (prefers-reduced-motion: no-preference) {
+  .menu[open] { animation: menu-wipe 0.35s var(--ease) backwards; }
+  .menu[open] .menuLinks > * { animation: menu-link 0.4s var(--ease) backwards; }
+  .menu[open] .menuLinks > :nth-child(2) { animation-delay: 35ms; }
+  .menu[open] .menuLinks > :nth-child(3) { animation-delay: 70ms; }
+  .menu[open] .menuLinks > :nth-child(4) { animation-delay: 105ms; }
+  .menu[open] .menuLinks > :nth-child(5) { animation-delay: 140ms; }
+  .menu[open] .menuLinks > :nth-child(6) { animation-delay: 175ms; }
+  .menu[open] .menuLinks > :nth-child(7) { animation-delay: 210ms; }
+  .menu[open] .menuLinks > :nth-child(8) { animation-delay: 245ms; }
+}
+@keyframes menu-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes menu-link { from { opacity: 0; transform: translateY(-0.5rem); } }
+
 .noScriptNav {
   display: flex;
   flex-wrap: wrap;

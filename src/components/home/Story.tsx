@@ -1,5 +1,6 @@
 import { routes, type Locale } from '../../i18n/config';
 import { getDictionary } from '../../i18n';
+import AssembleFigure from '../AssembleFigure';
 import Button from '../Button';
 import { Symbol } from '../Logo';
 import ModuleFigure from '../ModuleFigure';
@@ -61,9 +62,11 @@ export default function Story({ locale }: Props) {
                     <p>{step.text}</p>
                   </div>
                   <div className={styles.figure} data-figure>
-                    <ModuleFigure name={step.figure} />
+                    <AssembleFigure name={step.figure} className={styles.assemble} limit={240} onView>
+                      <ModuleFigure name={step.figure} />
+                    </AssembleFigure>
                   </div>
-                  <div className={styles.ui}>{step.ui}</div>
+                  <div className={styles.ui} data-reveal>{step.ui}</div>
                 </li>
               ))}
             </ol>
