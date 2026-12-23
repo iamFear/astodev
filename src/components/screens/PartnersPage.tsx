@@ -2,11 +2,12 @@ import { commissionRate, projectValue } from '../../content/partners';
 import { routes, type Locale } from '../../i18n/config';
 import { formatMoney } from '../../i18n/format';
 import { getDictionary } from '../../i18n';
-import Button, { ButtonMark } from '../Button';
+import Button from '../Button';
 import Closing from '../Closing';
 import DirectContact from '../DirectContact';
 import form from '../Form.module.css';
 import PartnerCalculator from '../PartnerCalculator';
+import PartnerForm from '../PartnerForm';
 import styles from './Partners.module.css';
 
 interface Props {
@@ -107,43 +108,14 @@ export default function PartnersPage({ locale }: Props) {
             <p className="lead">{t.signupLead}</p>
             <DirectContact locale={locale} />
           </div>
-          <form name="partners" method="POST" data-netlify="true" netlify-honeypot="bot-field" action={routes.thanksPartner[locale]} className={form.form}>
-            <input type="hidden" name="form-name" value="partners" />
-            <input type="hidden" name="idioma" value={locale} />
-            <p className={form.honeypot} aria-hidden="true">
-              <label>{f.honeypot} <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
-            </p>
-            <div className={form.field}>
-              <label htmlFor="p-nombre">{t.form.name}</label>
-              <input type="text" id="p-nombre" name="nombre" autoComplete="name" required />
-            </div>
-            <div className={form.pair}>
-              <div className={form.field}>
-                <label htmlFor="p-whatsapp">{t.form.whatsapp}</label>
-                <input type="tel" id="p-whatsapp" name="whatsapp" autoComplete="tel" required />
-              </div>
-              <div className={form.field}>
-                <label htmlFor="p-email">{t.form.email}</label>
-                <input type="email" id="p-email" name="email" autoComplete="email" required />
-              </div>
-            </div>
-            <div className={form.field}>
-              <label htmlFor="p-ocupacion">{t.form.occupation}</label>
-              <select id="p-ocupacion" name="ocupacion">
-                {t.occupations.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
-            </div>
-            <div className={form.field}>
-              <label htmlFor="p-origen">{t.form.origin}</label>
-              <input type="text" id="p-origen" name="origen" placeholder={t.form.originPlaceholder} />
-            </div>
-            <button type="submit" className={`btn btn-primary ${form.submit}`}>
-              {t.form.submit}
-              <ButtonMark />
-            </button>
-          </form>
+          <PartnerForm
+            locale={locale}
+            action={routes.thanksPartner[locale]}
+            t={t.form}
+            occupations={t.occupations}
+            honeypot={f.honeypot}
+            sendingLabel={f.sending}
+          />
         </div>
       </section>
       <Closing locale={locale} title={t.closing.title} text={t.closing.text} />
